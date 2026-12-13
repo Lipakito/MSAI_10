@@ -1,0 +1,113 @@
+Перетворено у відтінки сірого: 0 з 150 зображень
+Кількість зображень у кожному класі:
+     Label      Count
+    ________    _____
+
+    Distress     50  
+    Smile        50  
+    Surprise     50  
+
+
+Навчальна вибірка: 105 зображень, тестова: 45 зображень
+Навчальна вибірка:
+     Label      Count
+    ________    _____
+
+    Distress     35  
+    Smile        35  
+    Surprise     35  
+
+Тестова вибірка:
+     Label      Count
+    ________    _____
+
+    Distress     15  
+    Smile        15  
+    Surprise     15  
+
+
+GoogLeNet: кількість шарів = 143, розмір входу = [224 224 3]
+Останні 4 шари GoogLeNet після заміни класифікатора:
+  4×1 Layer array with layers:
+
+     1   'pool5-7x7_s1'        2-D Global Average Pooling   2-D global average pooling
+     2   'pool5-drop_7x7_s1'   Dropout                      40% dropout
+     3   'loss3-classifier'    Fully Connected              Fully connected layer with output size 3
+     4   'prob'                Softmax                      Softmax
+
+Власна мережа: кількість шарів = 16
+  16×1 Layer array with layers:
+
+     1   'imageinput'    Image Input                  227×227×3 images with 'zerocenter' normalization
+     2   'conv_1'        2-D Convolution              20 5×5×3 convolutions with stride [1  1] and padding [0  0  0  0]
+     3   'batchnorm_1'   Batch Normalization          Batch normalization with 20 channels
+     4   'relu_1'        ReLU                         ReLU
+     5   'maxpool_1'     2-D Max Pooling              2×2 max pooling with stride [2  2] and padding [0  0  0  0]
+     6   'conv_2'        2-D Convolution              32 3×3×20 convolutions with stride [1  1] and padding 'same'
+     7   'batchnorm_2'   Batch Normalization          Batch normalization with 32 channels
+     8   'relu_2'        ReLU                         ReLU
+     9   'maxpool_2'     2-D Max Pooling              2×2 max pooling with stride [2  2] and padding [0  0  0  0]
+    10   'conv_3'        2-D Convolution              64 3×3×32 convolutions with stride [1  1] and padding 'same'
+    11   'batchnorm_3'   Batch Normalization          Batch normalization with 64 channels
+    12   'relu_3'        ReLU                         ReLU
+    13   'gap'           2-D Global Average Pooling   2-D global average pooling
+    14   'dropout'       Dropout                      30% dropout
+    15   'fc'            Fully Connected              Fully connected layer with output size 3
+    16   'softmax'       Softmax                      Softmax
+ 
+=== Навчання GoogLeNet (transfer learning) ===
+    Iteration    Epoch    TimeElapsed    LearnRate    TrainingLoss    TrainingAccuracy
+    _________    _____    ___________    _________    ____________    ________________
+            1        1       00:00:06        0.001          1.3265                  40
+           10        1       00:00:08        0.001         0.70296                  80
+           20        1       00:00:09        0.001          1.1874                  40
+           30        2       00:00:10        0.001         0.90854                  60
+           40        2       00:00:11        0.001         0.66753                  80
+           50        3       00:00:12        0.001         0.82218                  60
+           60        3       00:00:12        0.001         0.39195                  80
+           70        4       00:00:13        0.001         0.79786                  40
+           80        4       00:00:14        0.001         0.40864                  80
+           90        5       00:00:15        0.001         0.34965                  80
+          100        5       00:00:16        0.001          1.2686                  60
+          110        6       00:00:17        0.001         0.16804                 100
+          120        6       00:00:17        0.001         0.57763                  60
+          130        7       00:00:18        0.001         0.24182                 100
+          140        7       00:00:19        0.001          0.5526                  80
+          150        8       00:00:20        0.001         0.14483                 100
+          160        8       00:00:21        0.001          1.0313                  40
+          170        9       00:00:22        0.001         0.33327                 100
+          180        9       00:00:23        0.001           1.156                  40
+          190       10       00:00:23        0.001         0.28626                 100
+          200       10       00:00:24        0.001        0.057688                 100
+          210       10       00:00:25        0.001         0.65305                  60
+Training stopped: Max epochs completed
+Час навчання GoogLeNet: 30.2 с
+ 
+=== Навчання власної мережі ===
+    Iteration    Epoch    TimeElapsed    LearnRate    TrainingLoss    TrainingAccuracy
+    _________    _____    ___________    _________    ____________    ________________
+            1        1       00:00:01         0.01          1.6609                   0
+           50        3       00:00:02         0.01         0.76445                  80
+          100        5       00:00:04         0.01           1.234                  20
+          150        8       00:00:05         0.01         0.91585                  60
+          200       10       00:00:06         0.01          1.4015                  20
+          250       12       00:00:08         0.01          1.2496                   0
+          300       15       00:00:09         0.01          1.1992                  20
+          350       17       00:00:11         0.01          1.0332                  80
+          400       20       00:00:12         0.01         0.89439                  60
+          450       22       00:00:13         0.01         0.56196                  80
+          500       24       00:00:14         0.01         0.90835                  20
+          550       27       00:00:15         0.01          0.8191                  60
+          600       29       00:00:16         0.01         0.65077                  80
+          630       30       00:00:17         0.01          1.0878                  40
+Training stopped: Max epochs completed
+Час навчання власної мережі: 19.0 с
+
+Точність GoogLeNet на тестовій вибірці: 75.56%
+Точність власної мережі на тестовій вибірці: 51.11%
+                 Accuracy    TrainTime_s    Layers
+                 ________    ___________    ______
+
+    GoogLeNet    0.75556       30.215        143  
+    MyCNN        0.51111       18.985         16  
+
